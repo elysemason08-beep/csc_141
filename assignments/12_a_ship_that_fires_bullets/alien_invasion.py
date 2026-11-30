@@ -21,9 +21,10 @@ class AlienInvasion:
         self.clock = pygame.time.Clock()
         self.settings = Settings()
 
-        self.screen = pygame.display.set_mode(
-            (0, 0), pygame.FULLSCREEN
-        )
+        # self.screen = pygame.display.set_mode(
+        #     (0, 0), pygame.FULLSCREEN
+        # )
+        self.screen = pygame.display.set_mode((1200, 800))
 
         self.settings.screen_width = self.screen.get_rect().width
         self.settings.screen_height = self.screen.get_rect().height
@@ -51,7 +52,7 @@ class AlienInvasion:
 
         current_x, current_y = alien_width, alien_height
 
-        while current_y < (self.settings.screen_height - 3 * alien_height):
+        while current_y < (self.settings.screen_height - 6 * alien_height):
 
             current_x = alien_width
 
@@ -80,7 +81,7 @@ class AlienInvasion:
                 self.ship.update()
                 self._update_bullets()
                 self._update_aliens()
-                self._update_screen()
+            self._update_screen()
 
             self.clock.tick(60)
 

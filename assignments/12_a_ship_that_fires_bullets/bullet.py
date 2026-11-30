@@ -23,15 +23,15 @@ class Bullet(Sprite):
         )
 
         # Position the bullet at the right side of the ship.
-        self.rect.midleft = ai_game.ship.rect.midright
+        self.rect.midtop = ai_game.ship.rect.midtop
 
         # Store the bullet's position as a float.
-        self.x = float(self.rect.x)
+        self.y = float(self.rect.y)
 
     def update(self):
         """Move the bullet to the right."""
-        self.x += self.settings.bullet_speed
-        self.rect.x = self.x
+        self.y -= self.settings.bullet_speed
+        self.rect.y = self.y
 
     def draw_bullet(self):
         """Draw the bullet to the screen."""

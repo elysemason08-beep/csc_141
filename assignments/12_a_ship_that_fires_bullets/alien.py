@@ -13,7 +13,7 @@ class Alien(Sprite):
 
         # Load the alien image and set its rect attribute.
         self.image = pygame.image.load(
-            'assignments/12_a_ship_that_fires_bullets/images/alien.png'
+            '12_a_ship_that_fires_bullets/images/alien.png'
         )
 
         # Resize the alien image.
@@ -35,5 +35,5 @@ class Alien(Sprite):
 
     def update(self):
         """Move the alien toward the ship."""
-        self.x -= self.settings.alien_speed
+        self.x += self.settings.alien_speed *   self.settings.fleet_direction   
         self.rect.x = self.x
